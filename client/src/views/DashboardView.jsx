@@ -8,7 +8,7 @@ import { useToast } from '../context/ToastContext';
 import api from '../api/client';
 import MeasurementReminder from '../components/MeasurementReminder';
 import { useMeasurementReminder } from '../hooks/useMeasurementReminder';
-import { Plus } from '../components/ui/icons';
+import { Plus, Check } from '../components/ui/icons';
 import { SkeletonPage } from '../components/ui/States';
 
 export default function DashboardView() {
@@ -150,8 +150,8 @@ export default function DashboardView() {
         </div>
       </div>
 
-      {/* Quick Action Buttons Grid */}
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+      {/* Quick actions: one ruled toolbar instead of a grid of identical tiles */}
+      <nav aria-label="Quick actions" className="flex flex-wrap border-y border-line-strong divide-x divide-line">
         {[
           { label: 'Log a Meal', to: '/diet' },
           { label: 'Scan Food', to: '/scan-meal' },
@@ -163,12 +163,12 @@ export default function DashboardView() {
           <button
             key={index}
             onClick={() => navigate(act.to)}
-            className="px-4 py-3 bg-surface hover:bg-subtle border border-line rounded-sm text-left transition-colors duration-150 cursor-pointer"
+            className="px-4 py-3 hover:bg-subtle text-left transition-colors duration-150 cursor-pointer"
           >
             <span className="text-sm font-bold text-ink leading-tight">{act.label}</span>
           </button>
         ))}
-      </div>
+      </nav>
 
       {/* Main Grid: Calorie Ring & Daily Overview Cards */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
@@ -195,11 +195,11 @@ export default function DashboardView() {
               </div>
               <div className="my-2">
                 <div className="text-xl font-bold text-ink">{waterLogged} <span className="text-xs font-normal text-muted">ml</span></div>
-                <div className="text-[10px] text-muted">Goal: {waterTarget} ml</div>
+                <div className="text-2xs text-muted">Goal: {waterTarget} ml</div>
               </div>
               <button
                 onClick={() => addWater(250)}
-                className="w-full py-1.5 bg-subtle hover:bg-subtle-hover border border-line rounded-sm text-[11px] font-bold text-data-carbs flex items-center justify-center gap-1 transition cursor-pointer"
+                className="w-full py-1.5 bg-subtle hover:bg-subtle-hover border border-line rounded-sm text-2xs font-bold text-data-carbs flex items-center justify-center gap-1 transition cursor-pointer"
               >
                 <Plus className="w-3 h-3" /> +250 ml
               </button>
@@ -230,21 +230,21 @@ export default function DashboardView() {
                 <div className="text-sm font-bold text-ink truncate">
                   {workoutPlan ? workoutPlan.dayName : 'Upper / Lower Split'}
                 </div>
-                <div className="text-[10px] text-brand font-bold">
+                <div className="text-2xs text-brand font-bold">
                   {workoutPlan ? `${workoutPlan.duration} Mins` : '45-60 Mins'}
                 </div>
               </div>
               {workoutDoneToday ? (
                 <button
                   onClick={() => navigate('/workouts')}
-                  className="w-full py-1.5 bg-subtle border border-brand text-brand rounded-sm text-[11px] font-bold flex items-center justify-center gap-1 transition cursor-pointer"
+                  className="w-full py-1.5 bg-subtle border border-brand text-brand rounded-sm text-2xs font-bold flex items-center justify-center gap-1 transition cursor-pointer"
                 >
                   Completed today
                 </button>
               ) : (
                 <button
                   onClick={() => navigate('/workouts')}
-                  className="w-full py-1.5 bg-brand hover:bg-brand-hover text-on-brand rounded-sm text-[11px] font-bold flex items-center justify-center gap-1 transition cursor-pointer"
+                  className="w-full py-1.5 bg-brand hover:bg-brand-hover text-on-brand rounded-sm text-2xs font-bold flex items-center justify-center gap-1 transition cursor-pointer"
                 >
                   Start Gym Session
                 </button>
@@ -259,7 +259,7 @@ export default function DashboardView() {
               </div>
               <div className="my-2">
                 <div className="text-xl font-bold text-ink">{currentProfile.sleepDuration || '7.5 hours'}</div>
-                <div className="text-[10px] text-data-sleep font-bold">Optimal Recovery</div>
+                <div className="text-2xs text-data-sleep font-bold">Optimal Recovery</div>
               </div>
               <div className="w-full bg-subtle h-1.5 rounded-sm overflow-hidden">
                 <div className="bg-data-sleep h-full w-[90%]"></div>
@@ -287,41 +287,29 @@ export default function DashboardView() {
                 No active meals for today. <button onClick={() => navigate('/diet')} className="text-brand font-bold underline ml-1 cursor-pointer">Generate your diet plan</button>.
               </div>
             ) : (
-              <div className="space-y-3">
+              <ul className="border-t border-line">
                 {meals.map((meal) => (
-                  <div
-                    key={meal.id}
-                    className={`p-3.5 rounded-sm border flex items-center justify-between transition ${
-                      meal.isCompleted ? 'bg-subtle border-line' : 'bg-subtle border-line hover:border-line-strong'
-                    }`}
-                  >
-                    <div className="flex items-center gap-3">
-                      <button
-                        onClick={() => handleToggleMeal(meal.id)}
-                        className={`w-6 h-6 rounded-sm flex items-center justify-center transition cursor-pointer ${
-                          meal.isCompleted ? 'bg-brand text-on-brand' : 'border border-line hover:border-brand'
-                        }`}
-                      >
-                        {meal.isCompleted && null}
-                      </button>
-                      <div>
-                        <div className="flex items-center gap-2">
-                          <span className={`text-xs font-bold ${meal.isCompleted ? 'line-through text-muted' : 'text-ink'}`}>
-                            {meal.name}
-                          </span>
-                          <span className="text-[10px] text-muted bg-page px-2 py-0.5 rounded-sm font-mono">{meal.time}</span>
-                        </div>
-                        <div className="text-[11px] text-muted mt-0.5">{meal.rawVsCooked}</div>
-                      </div>
-                    </div>
-
-                    <div className="text-right">
-                      <div className="text-xs font-bold text-ink">{meal.calories} kcal</div>
-                      <div className="text-[10px] font-bold text-brand">{meal.protein}g Protein</div>
-                    </div>
-                  </div>
+                  <li key={meal.id} className="flex items-center gap-4 py-4 border-b border-line">
+                    <button
+                      onClick={() => handleToggleMeal(meal.id)}
+                      aria-label={meal.isCompleted ? `Mark ${meal.name} as not eaten` : `Mark ${meal.name} as eaten`}
+                      aria-pressed={meal.isCompleted}
+                      className={`w-6 h-6 shrink-0 rounded-sm flex items-center justify-center transition cursor-pointer ${
+                        meal.isCompleted ? 'bg-brand text-on-brand' : 'border border-line-strong hover:border-brand'
+                      }`}
+                    >
+                      {meal.isCompleted && <Check className="w-4 h-4" />}
+                    </button>
+                    <span className={`flex-1 min-w-0 text-sm font-bold ${meal.isCompleted ? 'line-through text-muted' : 'text-ink'}`}>
+                      {meal.name}
+                    </span>
+                    <span className="shrink-0 text-right whitespace-nowrap">
+                      <span className="block text-sm font-bold text-ink font-mono">{meal.calories} kcal</span>
+                      <span className="block text-xs text-muted font-mono">{meal.protein} g protein</span>
+                    </span>
+                  </li>
                 ))}
-              </div>
+              </ul>
             )}
           </div>
         </div>
@@ -364,7 +352,7 @@ export default function DashboardView() {
                   <div className="text-sm font-bold text-ink">{workoutPlan.dayName}</div>
                   <div className="flex flex-wrap gap-1.5">
                     {(Array.isArray(workoutPlan.targetMuscles) ? workoutPlan.targetMuscles : []).map((m, i) => (
-                      <span key={i} className="text-[10px] bg-page text-muted px-2 py-0.5 rounded-sm border border-line">
+                      <span key={i} className="text-2xs bg-page text-muted px-2 py-0.5 rounded-sm border border-line">
                         {m}
                       </span>
                     ))}

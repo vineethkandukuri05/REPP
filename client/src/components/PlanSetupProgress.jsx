@@ -68,7 +68,7 @@ export default function PlanSetupProgress({ steps, stage, expected }) {
             strokeDasharray={circumference}
             strokeDashoffset={circumference * (1 - percent / 100)}
             transform={`rotate(-90 ${size / 2} ${size / 2})`}
-            style={{ transition: 'stroke-dashoffset 0.25s linear' }}
+            style={{ transition: 'stroke-dashoffset 0.2s linear' }}
           />
         </svg>
         <div className="absolute inset-0 flex flex-col items-center justify-center">

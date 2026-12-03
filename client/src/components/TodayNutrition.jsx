@@ -35,7 +35,7 @@ function MacroBar({ macro, eaten, target, adding = 0 }) {
         <div className={`h-full ${over ? 'bg-danger' : macro.bar}`} style={{ width: `${pctEaten}%` }} />
         {adding > 0 && <div className={`h-full ${over ? 'bg-subtle' : `${macro.bar} opacity-40`}`} style={{ width: `${pctAdding}%` }} />}
       </div>
-      <div className={`text-[11px] font-semibold ${over ? 'text-danger' : 'text-muted'}`}>
+      <div className={`text-2xs font-semibold ${over ? 'text-danger' : 'text-muted'}`}>
         {over ? `${fmt(-left)} ${macro.unit} over target` : `${fmt(left)} ${macro.unit} left`}
       </div>
     </div>
@@ -54,7 +54,7 @@ export function TodayVsTarget({ summary }) {
         <h3 className="text-base font-bold text-ink flex items-center gap-2">
            Today vs Your REPP Targets
         </h3>
-        <span className="text-[11px] text-muted">
+        <span className="text-2xs text-muted">
           Logged meals {fmt(breakdown.fromLogs.calories)} kcal · Diet plan meals eaten {fmt(breakdown.fromPlan.calories)} kcal
         </span>
       </div>
@@ -66,7 +66,7 @@ export function TodayVsTarget({ summary }) {
       </div>
 
       {nextPlanned && (
-        <p className="text-[11px] text-muted border-t border-line pt-3">
+        <p className="text-2xs text-muted border-t border-line pt-3">
           Next in your diet plan: <strong className="text-ink">{nextPlanned.category}: {nextPlanned.name}</strong>{' '}
           ({fmt(nextPlanned.calories)} kcal, {fmt(nextPlanned.protein)} g protein)
         </p>
@@ -108,7 +108,7 @@ export function MealImpact({ summary, meal }) {
       </p>
 
       {overList.length > 0 && (
-        <div className="flex items-start gap-2 text-[11px] text-warning bg-subtle border border-warning rounded-sm p-2.5">
+        <div className="flex items-start gap-2 text-2xs text-warning bg-subtle border border-warning rounded-sm p-2.5">
           
           <span>
             This would take you over your {overList.map(m => m.label.toLowerCase()).join(' and ')} target for today.

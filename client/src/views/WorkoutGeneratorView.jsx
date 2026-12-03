@@ -242,7 +242,7 @@ export default function WorkoutGeneratorView() {
                       <div className="flex items-center gap-2">
                         <span className="text-xs font-bold text-brand uppercase tracking-wider">{ex.target || ex.muscleGroup || 'Compound'}</span>
                         {ex.isPR && (
-                          <span className="text-[10px] bg-subtle text-warning border border-warning px-2 py-0.5 rounded-sm font-bold">
+                          <span className="text-2xs bg-subtle text-warning border border-warning px-2 py-0.5 rounded-sm font-bold">
                             Personal Record
                           </span>
                         )}

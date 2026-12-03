@@ -27,7 +27,7 @@ export default function AIBanner() {
       </div>
       <button
         onClick={recheck}
-        className="flex items-center gap-1.5 px-2.5 py-1 bg-subtle hover:bg-subtle text-warning font-semibold rounded-sm text-[11px] transition cursor-pointer"
+        className="flex items-center gap-1.5 px-2.5 py-1 bg-subtle hover:bg-subtle text-warning font-semibold rounded-sm text-2xs transition cursor-pointer"
       >
         
         <span>Check Status</span>

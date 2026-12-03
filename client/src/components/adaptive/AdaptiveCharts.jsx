@@ -56,7 +56,7 @@ export function DailyBarChart({ days, valueKey, target, unit, color = 'var(--col
           );
         })}
       </svg>
-      <div className="flex flex-wrap gap-3 text-[10px] text-muted">
+      <div className="flex flex-wrap gap-3 text-2xs text-muted">
         {target ? <span className="flex items-center gap-1"><span className="w-3 border-t border-dashed border-muted" /> Target</span> : null}
         {previousAvg ? <span className="flex items-center gap-1"><span className="w-3 border-t border-dashed border-data-carbs" /> Last week's average</span> : null}
         <span className="flex items-center gap-1"><span className="w-2.5 h-1 rounded-sm bg-line" /> Not logged</span>
@@ -112,7 +112,7 @@ export function WeightTrendChart({ points }) {
           </g>
         ))}
       </svg>
-      <div className="flex gap-3 text-[10px] text-muted">
+      <div className="flex gap-3 text-2xs text-muted">
         <span className="flex items-center gap-1"><span className="w-3 h-0.5 bg-brand" /> Weight (kg)</span>
         {wa && <span className="flex items-center gap-1"><span className="w-3 border-t border-dashed border-data-carbs" /> Waist (cm)</span>}
       </div>

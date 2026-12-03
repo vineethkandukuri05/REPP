@@ -338,7 +338,7 @@ export default function OnboardingView({ onCompleteOnboarding, onCancel }) {
                   <h4 className="text-xs font-bold text-body mb-3 uppercase tracking-wider">Body Measurements (cm)</h4>
                   <div className="grid grid-cols-3 gap-3">
                     <div>
-                      <label className="block text-[11px] text-muted mb-1">Waist (cm)</label>
+                      <label className="block text-2xs text-muted mb-1">Waist (cm)</label>
                       <input
                         type="number"
                         value={formData.waist}
@@ -347,7 +347,7 @@ export default function OnboardingView({ onCompleteOnboarding, onCancel }) {
                       />
                     </div>
                     <div>
-                      <label className="block text-[11px] text-muted mb-1">Chest (cm)</label>
+                      <label className="block text-2xs text-muted mb-1">Chest (cm)</label>
                       <input
                         type="number"
                         value={formData.chest}
@@ -356,7 +356,7 @@ export default function OnboardingView({ onCompleteOnboarding, onCancel }) {
                       />
                     </div>
                     <div>
-                      <label className="block text-[11px] text-muted mb-1">Arms (cm)</label>
+                      <label className="block text-2xs text-muted mb-1">Arms (cm)</label>
                       <input
                         type="number"
                         value={formData.arms}
@@ -481,7 +481,7 @@ export default function OnboardingView({ onCompleteOnboarding, onCancel }) {
                         }`}
                       >
                         {g.badge && (
-                          <span className="absolute top-3 right-3 text-[10px] font-bold bg-brand text-on-brand px-2 py-0.5 rounded-sm uppercase">
+                          <span className="absolute top-3 right-3 text-2xs font-bold bg-brand text-on-brand px-2 py-0.5 rounded-sm uppercase">
                             {g.badge}
                           </span>
                         )}

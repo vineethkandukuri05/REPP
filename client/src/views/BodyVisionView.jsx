@@ -48,7 +48,7 @@ function PhotoPicker({ view, file, previewUrl, onSelect, onClear, disabled }) {
           type="button"
           onClick={onClear}
           disabled={disabled}
-          className="text-[11px] text-muted hover:text-ink flex items-center gap-1 cursor-pointer"
+          className="text-2xs text-muted hover:text-ink flex items-center gap-1 cursor-pointer"
         >
           <X className="w-3 h-3" /> Remove
         </button>
@@ -199,7 +199,7 @@ export default function BodyVisionView() {
             ))}
           </div>
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <p className="text-[11px] text-muted flex items-center gap-1.5">
+            <p className="text-2xs text-muted flex items-center gap-1.5">
               
               Photos are stored privately and only visible when you're logged in.
             </p>
@@ -312,7 +312,7 @@ export default function BodyVisionView() {
                       Not uploaded
                     </div>
                   )}
-                  <span className="text-[11px] text-muted font-medium block">{v.label}</span>
+                  <span className="text-2xs text-muted font-medium block">{v.label}</span>
                 </div>
               );
             })}
@@ -327,7 +327,7 @@ export default function BodyVisionView() {
               </div>
               <div className="px-6 py-3 bg-subtle border border-brand rounded-sm text-center">
                 <span className="text-2xl font-bold text-brand">{activeReport.estimatedBodyFatRange}</span>
-                <span className="text-[10px] text-muted block font-mono">Estimated Range</span>
+                <span className="text-2xs text-muted block font-mono">Estimated Range</span>
               </div>
             </div>
 
@@ -352,7 +352,7 @@ export default function BodyVisionView() {
               </p>
             )}
             {activeReport.disclaimer && (
-              <p className="text-[11px] text-muted italic">{activeReport.disclaimer}</p>
+              <p className="text-2xs text-muted italic">{activeReport.disclaimer}</p>
             )}
           </div>
 

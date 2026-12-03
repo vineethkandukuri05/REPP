@@ -43,7 +43,7 @@ export default function CalorieRing({ target = 2200, consumed = 1680, protein = 
         <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
           <span className="text-3xl font-bold text-ink tracking-tight">{consumed}</span>
           <span className="text-xs text-muted font-medium tracking-wide uppercase">/ {target} kcal</span>
-          <span className="mt-1 text-[10px] font-bold text-brand bg-subtle px-2 py-0.5 rounded-sm border border-line-strong">
+          <span className="mt-1 text-2xs font-bold text-brand bg-subtle px-2 py-0.5 rounded-sm border border-line-strong">
             {remaining} kcal left
           </span>
         </div>

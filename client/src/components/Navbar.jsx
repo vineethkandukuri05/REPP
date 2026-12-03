@@ -58,7 +58,9 @@ export default function Navbar({ mobileOpen = false, onClose = () => {} }) {
 
       <div className="px-6 py-4 border-b border-line">
         <div className="text-xs text-muted">Current streak</div>
-        <div className="text-base font-bold text-ink">{streak} day{streak === 1 ? '' : 's'}</div>
+        <div className="text-base font-bold text-ink" aria-label={`${streak} day${streak === 1 ? '' : 's'}`}>
+          {streak}<span aria-hidden="true">🔥</span>
+        </div>
       </div>
 
       <nav className="flex-1 overflow-y-auto py-3" aria-label="Main">
@@ -77,7 +79,7 @@ export default function Navbar({ mobileOpen = false, onClose = () => {} }) {
                   <span>{item.label}</span>
                   {item.badge && (
                     <span
-                      className={`text-[11px] font-bold px-1.5 py-0.5 rounded-sm border ${
+                      className={`text-2xs font-bold px-1.5 py-0.5 rounded-sm border ${
                         item.alert ? 'border-warning text-warning' : 'border-line-strong text-muted'
                       }`}
                       title={item.alert ? 'Weekly measurement check-in is due' : undefined}

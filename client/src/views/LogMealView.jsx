@@ -269,7 +269,7 @@ export default function LogMealView() {
                   <div className="text-xs font-bold text-brand uppercase tracking-wider">Identified Meal</div>
                   <h4 className="text-xl font-bold text-ink">{scanResult.title || 'Detected Food'}</h4>
                   {scanResult.confidence && (
-                    <span className="text-[10px] bg-subtle text-brand border border-line-strong px-2 py-0.5 rounded-sm font-mono mt-1 inline-block">
+                    <span className="text-2xs bg-subtle text-brand border border-line-strong px-2 py-0.5 rounded-sm font-mono mt-1 inline-block">
                       Confidence: {scanResult.confidence}
                     </span>
                   )}
@@ -278,19 +278,19 @@ export default function LogMealView() {
                 {/* Macro Summary Grid */}
                 <div className="grid grid-cols-4 gap-2 bg-subtle p-4 rounded-sm text-center text-xs">
                   <div>
-                    <span className="text-[10px] text-muted block">Calories</span>
+                    <span className="text-2xs text-muted block">Calories</span>
                     <span className="font-bold text-ink text-sm">{scanResult.calories} kcal</span>
                   </div>
                   <div>
-                    <span className="text-[10px] text-muted block">Protein</span>
+                    <span className="text-2xs text-muted block">Protein</span>
                     <span className="font-bold text-brand text-sm">{scanResult.protein}g</span>
                   </div>
                   <div>
-                    <span className="text-[10px] text-muted block">Carbs</span>
+                    <span className="text-2xs text-muted block">Carbs</span>
                     <span className="font-bold text-data-carbs text-sm">{scanResult.carbs}g</span>
                   </div>
                   <div>
-                    <span className="text-[10px] text-muted block">Fats</span>
+                    <span className="text-2xs text-muted block">Fats</span>
                     <span className="font-bold text-warning text-sm">{scanResult.fats}g</span>
                   </div>
                 </div>
@@ -385,19 +385,19 @@ export default function LogMealView() {
 
                 <div className="grid grid-cols-4 gap-2 bg-subtle p-4 rounded-sm text-center text-xs">
                   <div>
-                    <span className="text-[10px] text-muted block">Calories</span>
+                    <span className="text-2xs text-muted block">Calories</span>
                     <span className="font-bold text-ink text-sm">{parsedMeal.calories} kcal</span>
                   </div>
                   <div>
-                    <span className="text-[10px] text-muted block">Protein</span>
+                    <span className="text-2xs text-muted block">Protein</span>
                     <span className="font-bold text-brand text-sm">{parsedMeal.protein}g</span>
                   </div>
                   <div>
-                    <span className="text-[10px] text-muted block">Carbs</span>
+                    <span className="text-2xs text-muted block">Carbs</span>
                     <span className="font-bold text-data-carbs text-sm">{parsedMeal.carbs}g</span>
                   </div>
                   <div>
-                    <span className="text-[10px] text-muted block">Fats</span>
+                    <span className="text-2xs text-muted block">Fats</span>
                     <span className="font-bold text-warning text-sm">{parsedMeal.fats}g</span>
                   </div>
                 </div>
@@ -447,13 +447,13 @@ export default function LogMealView() {
                 <div key={log.id} className="p-3 bg-subtle rounded-sm flex items-center justify-between gap-3 text-xs">
                   <div className="min-w-0">
                     <div className="font-bold text-ink truncate">{log.name}</div>
-                    <div className="text-[11px] text-muted flex items-center gap-1.5">
+                    <div className="text-2xs text-muted flex items-center gap-1.5">
                       
                       {new Date(log.loggedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })} · {log.category} · {log.source === 'photo' ? 'Photo scan' : log.source === 'text' ? 'Described' : 'Manual'}
                     </div>
                   </div>
                   <div className="flex items-center gap-3 shrink-0">
-                    <span className="font-mono text-[11px] text-muted hidden sm:inline">
+                    <span className="font-mono text-2xs text-muted hidden sm:inline">
                       P {log.protein}g · C {log.carbs}g · F {log.fats}g
                     </span>
                     <span className="font-mono font-bold text-brand">{log.calories} kcal</span>
@@ -472,7 +472,7 @@ export default function LogMealView() {
                 <div key={m.id} className="p-3 bg-subtle rounded-sm flex items-center justify-between gap-3 text-xs">
                   <div className="min-w-0">
                     <div className="font-bold text-ink truncate">{m.name}</div>
-                    <div className="text-[11px] text-muted">{m.category} · From your diet plan</div>
+                    <div className="text-2xs text-muted">{m.category} · From your diet plan</div>
                   </div>
                   <span className="font-mono font-bold text-brand shrink-0">{m.calories} kcal</span>
                 </div>

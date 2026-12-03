@@ -196,7 +196,7 @@ export default function DietPlannerView() {
                   <div>
                     <div className="flex items-center gap-2">
                       <span className="text-xs font-bold text-brand uppercase tracking-wider">{meal.category || 'Meal'}</span>
-                      <span className="text-[10px] text-muted flex items-center gap-1">
+                      <span className="text-2xs text-muted flex items-center gap-1">
                          {meal.time || '1:00 PM'}
                       </span>
                     </div>
@@ -277,7 +277,7 @@ export default function DietPlannerView() {
                 onChange={(e) => setPortionMultiplier(parseFloat(e.target.value))}
                 className="w-full accent-brand cursor-pointer"
               />
-              <div className="flex justify-between text-[10px] text-muted">
+              <div className="flex justify-between text-2xs text-muted">
                 <span>Half (0.5x)</span>
                 <span>Regular (1.0x)</span>
                 <span>Double (2.0x)</span>
@@ -286,19 +286,19 @@ export default function DietPlannerView() {
 
             <div className="p-4 bg-subtle rounded-sm grid grid-cols-4 gap-2 text-center text-xs">
               <div>
-                <span className="text-[10px] text-muted block">Calories</span>
+                <span className="text-2xs text-muted block">Calories</span>
                 <span className="font-bold text-ink">{Math.round(editingMeal.calories * portionMultiplier)}</span>
               </div>
               <div>
-                <span className="text-[10px] text-muted block">Protein</span>
+                <span className="text-2xs text-muted block">Protein</span>
                 <span className="font-bold text-brand">{Math.round(editingMeal.protein * portionMultiplier)}g</span>
               </div>
               <div>
-                <span className="text-[10px] text-muted block">Carbs</span>
+                <span className="text-2xs text-muted block">Carbs</span>
                 <span className="font-bold text-data-carbs">{Math.round(editingMeal.carbs * portionMultiplier)}g</span>
               </div>
               <div>
-                <span className="text-[10px] text-muted block">Fats</span>
+                <span className="text-2xs text-muted block">Fats</span>
                 <span className="font-bold text-warning">{Math.round(editingMeal.fats * portionMultiplier)}g</span>
               </div>
             </div>

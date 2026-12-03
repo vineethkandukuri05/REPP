@@ -165,7 +165,7 @@ export default function ProfilePrivacyView() {
             <h2 className="text-2xl font-bold text-ink">{profile?.name || 'Your Profile'}</h2>
             <p className="text-xs text-muted">{user?.email}{profile?.primaryGoal ? ` • ${profile.primaryGoal}` : ''}</p>
             {user?.googleLinked && (
-              <span className="inline-block mt-1 text-[10px] font-bold text-muted bg-subtle border border-line rounded-sm px-1.5 py-0.5">
+              <span className="inline-block mt-1 text-2xs font-bold text-muted bg-subtle border border-line rounded-sm px-1.5 py-0.5">
                 Google account linked{user?.hasPassword ? ' · password login also enabled' : ''}
               </span>
             )}
@@ -238,7 +238,7 @@ export default function ProfilePrivacyView() {
             </label>
           </div>
 
-          <p className="text-[11px] text-muted">
+          <p className="text-2xs text-muted">
             Changing your weight recalculates calorie and macro targets automatically, unless you also set them here.
           </p>
 
@@ -327,7 +327,7 @@ export default function ProfilePrivacyView() {
             <div className="p-4 bg-subtle rounded-sm border border-line flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
                 <div className="font-bold text-ink">Delete All Uploaded Progress Photos</div>
-                <div className="text-[10px] text-muted">
+                <div className="text-2xs text-muted">
                   {scanCount === null
                     ? 'Permanently removes your BodyVision photos and scan reports.'
                     : scanCount === 0
@@ -350,7 +350,7 @@ export default function ProfilePrivacyView() {
             <div className="p-4 bg-subtle rounded-sm border border-danger flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
                 <div className="font-bold text-danger">Delete Account</div>
-                <div className="text-[10px] text-muted">
+                <div className="text-2xs text-muted">
                   Permanently deletes your account, profile, logs, plans, photos and reports. Export your data first if you want a copy.
                 </div>
               </div>

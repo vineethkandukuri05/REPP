@@ -241,7 +241,7 @@ export default function ProgressTrackingView() {
               <div key={s.label} className="bg-surface border border-line rounded-sm p-4">
                 <span className="text-xs text-muted font-bold block mb-1">{s.label}</span>
                 <div className={`text-2xl font-bold ${s.color}`}>{s.value}</div>
-                <span className="text-[10px] text-muted font-bold">{s.sub}</span>
+                <span className="text-2xs text-muted font-bold">{s.sub}</span>
               </div>
             ))}
           </div>
@@ -351,7 +351,7 @@ export default function ProgressTrackingView() {
             >
                Download PDF Report
             </button>
-            <p className="text-[11px] text-muted text-center">
+            <p className="text-2xs text-muted text-center">
               In the print window, choose <strong className="text-ink">Save as PDF</strong> as the destination.
             </p>
           </div>

@@ -32,7 +32,7 @@ export default class ErrorBoundary extends React.Component {
         <p className="text-xs text-muted leading-relaxed">
           Something went wrong while showing this page. Your data is safe. Try reloading, or use the menu to open another page.
         </p>
-        <p className="text-[11px] font-mono text-danger break-words">{String(this.state.error?.message || this.state.error)}</p>
+        <p className="text-2xs font-mono text-danger break-words">{String(this.state.error?.message || this.state.error)}</p>
         <button
           onClick={() => window.location.reload()}
           className="px-5 py-2.5 bg-brand hover:bg-brand-hover text-on-brand font-bold text-xs rounded-sm transition cursor-pointer inline-flex items-center gap-2"

@@ -208,7 +208,7 @@ export default function AskReppView() {
           <div>
             <h2 className="text-xl font-bold text-ink flex items-center gap-2">
               <span>Ask REPP: AI fitness coach</span>
-              <span className="text-[10px] font-bold bg-brand text-on-brand px-2 py-0.5 rounded-sm">Live</span>
+              <span className="text-2xs font-bold bg-brand text-on-brand px-2 py-0.5 rounded-sm">Live</span>
             </h2>
             <p className="text-xs text-muted">Knows your goals, today's meals, water and workout, plus your diet preferences and injuries.</p>
           </div>
@@ -225,7 +225,7 @@ export default function AskReppView() {
 
       {/* Suggested prompts */}
       <div className="shrink-0 space-y-2">
-        <span className="text-[11px] font-bold text-muted uppercase flex items-center gap-1.5">
+        <span className="text-2xs font-bold text-muted uppercase flex items-center gap-1.5">
            Suggested Coach Prompts:
         </span>
         <div className="flex flex-wrap gap-2">
@@ -277,7 +277,7 @@ export default function AskReppView() {
                   ) : (
                     <p className="whitespace-pre-line">{m.text}</p>
                   )}
-                  <div className={`text-[9px] font-mono text-right ${isAI ? 'text-muted' : 'text-on-brand'}`}>
+                  <div className={`text-2xs font-mono text-right ${isAI ? 'text-muted' : 'text-on-brand'}`}>
                     {m.time}
                   </div>
                 </div>

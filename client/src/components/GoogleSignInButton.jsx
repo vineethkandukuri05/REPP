@@ -136,7 +136,7 @@ export default function GoogleSignInButton({ onCredential, busy = false, text = 
           </div>
         )}
       </div>
-      {(status === 'error' || error) && <p className="text-[11px] text-center text-danger">{error}</p>}
+      {(status === 'error' || error) && <p className="text-2xs text-center text-danger">{error}</p>}
     </div>
   );
 }

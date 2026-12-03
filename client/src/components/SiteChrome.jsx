@@ -11,9 +11,15 @@ const HOME = import.meta.env.BASE_URL;
 import { Menu, X } from './ui/icons';
 
 export function SiteHeader() {
-  const { user } = useAuth();
+  const { user, logout } = useAuth();
   const navigate = useNavigate();
   const [open, setOpen] = useState(false);
+
+  const handleLogout = async () => {
+    setOpen(false);
+    await logout();
+    navigate('/');
+  };
 
   const links = [
     { href: HOME + '#features', label: 'Features' },
@@ -34,6 +40,14 @@ export function SiteHeader() {
 
         <div className="hidden md:flex items-center gap-4">
           {!user && <Link to="/login" className="text-sm text-body hover:text-ink hover:underline underline-offset-4">Log in</Link>}
+          {user && (
+            <button
+              onClick={handleLogout}
+              className="text-sm text-body hover:text-ink hover:underline underline-offset-4 cursor-pointer"
+            >
+              Log out
+            </button>
+          )}
           <button
             onClick={() => navigate(user ? '/dashboard' : '/login')}
             className="px-6 py-3 bg-brand hover:bg-brand-hover text-on-brand text-sm font-bold rounded-sm cursor-pointer"
@@ -58,6 +72,9 @@ export function SiteHeader() {
             <a key={l.href} href={l.href} onClick={() => setOpen(false)} className="block text-body hover:text-ink">{l.label}</a>
           ))}
           {!user && <Link to="/login" className="block text-body hover:text-ink">Log in</Link>}
+          {user && (
+            <button onClick={handleLogout} className="block text-body hover:text-ink cursor-pointer">Log out</button>
+          )}
           <button
             onClick={() => navigate(user ? '/dashboard' : '/login')}
             className="w-full px-6 py-3 bg-brand hover:bg-brand-hover text-on-brand text-sm font-bold rounded-sm cursor-pointer"

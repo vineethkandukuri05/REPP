@@ -31,7 +31,7 @@ function SourceBadge({ source }) {
     none: ['No data', 'bg-subtle text-muted border-line', 'Nothing logged for this metric']
   };
   const [label, cls, title] = map[source] || map.none;
-  return <span title={title} className={`text-[9px] uppercase font-bold px-1.5 py-0.5 rounded-sm border ${cls}`}>{label}</span>;
+  return <span title={title} className={`text-2xs uppercase font-bold px-1.5 py-0.5 rounded-sm border ${cls}`}>{label}</span>;
 }
 
 /** good: 'down' | 'up' | 'neutral': which direction counts as progress for this metric and goal. */
@@ -52,7 +52,7 @@ function MetricCard({ label, value, sub, previous, source, bar, barColor }) {
       </div>
       <div className="text-xl font-bold text-ink">{value}</div>
       {bar != null && <ProgressBar pct={bar} color={barColor} />}
-      <div className="text-[11px] text-muted space-y-0.5">
+      <div className="text-2xs text-muted space-y-0.5">
         {sub && <div>{sub}</div>}
         {previous && <div>Previous week: {previous}</div>}
       </div>
@@ -401,7 +401,7 @@ export default function AdaptivePlanView() {
       <section className="space-y-3">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <h3 className="text-lg font-bold text-ink">Weekly Progress Overview</h3>
-          <span className="text-[11px] text-muted">Every value comes from your own logs. Labels show where each one came from.</span>
+          <span className="text-2xs text-muted">Every value comes from your own logs. Labels show where each one came from.</span>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
           {metrics.map(m => <MetricCard key={m.label} {...m} />)}
@@ -423,12 +423,12 @@ export default function AdaptivePlanView() {
           <DailyBarChart days={cur.daily} valueKey="water" target={t.water} unit="ml" label="Water per day" color="var(--color-data-water)" previousAvg={prev.avgWater} />
           <div className="flex gap-1.5" aria-label="Workouts this week">
             {cur.daily.map(d => (
-              <div key={d.date} title={d.workout || 'No workout'} className={`flex-1 rounded-sm py-1.5 text-center text-[10px] font-bold ${d.workout ? 'bg-subtle text-data-carbs border border-data-carbs' : 'bg-subtle text-muted border border-line'}`}>
+              <div key={d.date} title={d.workout || 'No workout'} className={`flex-1 rounded-sm py-1.5 text-center text-2xs font-bold ${d.workout ? 'bg-subtle text-data-carbs border border-data-carbs' : 'bg-subtle text-muted border border-line'}`}>
                 {new Date(`${d.date}T12:00:00`).toLocaleDateString('en-US', { weekday: 'narrow' })}
               </div>
             ))}
           </div>
-          <div className="text-[10px] text-muted">Highlighted days = workout logged ({a.workouts.completed}/{a.workouts.planned})</div>
+          <div className="text-2xs text-muted">Highlighted days = workout logged ({a.workouts.completed}/{a.workouts.planned})</div>
         </div>
       </section>
 
@@ -444,7 +444,7 @@ export default function AdaptivePlanView() {
               return (
                 <div key={i} className="bg-surface border border-line rounded-sm p-4">
                   <div className="text-xs space-y-1">
-                    <div className={`text-[11px] font-bold uppercase tracking-wide ${color}`}>{toneLabel}</div>
+                    <div className={`text-2xs font-bold uppercase tracking-wide ${color}`}>{toneLabel}</div>
                     <div className="font-bold text-ink">{ins.title}</div>
                     <div className="text-muted leading-relaxed">{ins.detail}</div>
                   </div>
@@ -459,7 +459,7 @@ export default function AdaptivePlanView() {
       <section className="bg-surface border border-line rounded-sm p-5 sm:p-6 space-y-4">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <h3 className="text-lg font-bold text-ink flex items-center gap-2"> Weekly Check-in</h3>
-          <span className="text-[11px] text-muted">Self-reported · used to adjust your next plan</span>
+          <span className="text-2xs text-muted">Self-reported · used to adjust your next plan</span>
         </div>
         <WeeklyFeedbackForm
           key={feedback?.feedback?.id || 'new'}
@@ -526,7 +526,7 @@ export default function AdaptivePlanView() {
               <div className="bg-surface border border-line rounded-sm p-5 space-y-4">
                 <div>
                   <h4 className="text-sm font-bold text-ink">Customize this week's targets</h4>
-                  <p className="text-[11px] text-muted">Your values override the recommendations. The schedule and meals update when you save.</p>
+                  <p className="text-2xs text-muted">Your values override the recommendations. The schedule and meals update when you save.</p>
                 </div>
                 <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
                   {FIELDS.map(f => (
@@ -535,7 +535,7 @@ export default function AdaptivePlanView() {
                       <input type="number" min={f.min} max={f.max} step={f.step} value={customForm[f.key] ?? ''}
                         onChange={(e) => setCustomForm(c => ({ ...c, [f.key]: e.target.value }))}
                         className="w-full bg-white border border-line-strong rounded-sm px-3 py-2 text-sm text-ink focus:outline-none focus:border-brand" />
-                      {draft.customizations?.[f.key] != null && <span className="text-[10px] text-brand">Custom value</span>}
+                      {draft.customizations?.[f.key] != null && <span className="text-2xs text-brand">Custom value</span>}
                     </label>
                   ))}
                 </div>
@@ -586,7 +586,7 @@ export default function AdaptivePlanView() {
                         {` · ${h.recommendations.accepted} accepted, ${h.recommendations.rejected} rejected`}
                       </div>
                     </div>
-                    <span className={`text-[10px] uppercase font-bold px-2 py-0.5 rounded-sm shrink-0 ${h.status === 'accepted' ? 'bg-subtle text-brand' : h.status === 'draft' ? 'bg-subtle text-brand' : 'bg-line text-muted'}`}>{h.status === 'accepted' ? 'active' : h.status}</span>
+                    <span className={`text-2xs uppercase font-bold px-2 py-0.5 rounded-sm shrink-0 ${h.status === 'accepted' ? 'bg-subtle text-brand' : h.status === 'draft' ? 'bg-subtle text-brand' : 'bg-line text-muted'}`}>{h.status === 'accepted' ? 'active' : h.status}</span>
                   </button>
                 ))}
               </div>

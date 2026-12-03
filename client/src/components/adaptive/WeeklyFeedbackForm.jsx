@@ -30,7 +30,7 @@ function Scale({ item, value, onChange }) {
           </button>
         ))}
       </div>
-      <div className="flex justify-between text-[10px] text-muted max-w-[220px]"><span>{item.low}</span><span>{item.high}</span></div>
+      <div className="flex justify-between text-2xs text-muted max-w-[220px]"><span>{item.low}</span><span>{item.high}</span></div>
     </fieldset>
   );
 }

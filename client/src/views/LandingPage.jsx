@@ -6,8 +6,8 @@ import { SiteHeader, SiteFooter } from '../components/SiteChrome';
 /** A real screenshot of the signed-in app (files live in client/public/screenshots). */
 function Screenshot({ src, alt }) {
   return (
-    <figure className="w-full bg-brand p-2 md:p-3 rounded-sm">
-      <img src={src} alt={alt} loading="lazy" className="block w-full h-auto rounded-sm bg-surface" />
+    <figure className="w-full bg-ink p-1.5 md:p-2 rounded-sm">
+      <img src={src} alt={alt} loading="lazy" className="block w-full h-auto rounded-[2px] bg-surface" />
     </figure>
   );
 }
@@ -73,117 +73,130 @@ export default function LandingPage({ onStartJourney, onExploreApp }) {
       <SiteHeader />
 
       <main>
-        {/* Hero */}
-        <section className="border-b border-line">
-          <div className="max-w-[1140px] mx-auto px-6 py-14 md:py-24 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            <div className="lg:col-span-6">
-              <p className="text-sm font-bold text-brand">Fitness and nutrition coaching</p>
-              <h1 className="mt-3 text-3xl md:text-4xl font-bold text-ink">
+        {/* Hero: narrow text column, wide screenshot pushed to the right edge */}
+        <section className="border-b border-line overflow-hidden">
+          <div className="max-w-[1140px] mx-auto px-6 pt-12 pb-16 md:pt-20 md:pb-24 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-end">
+            <div className="lg:col-span-5">
+              <p className="text-xs font-bold uppercase tracking-[0.14em] text-muted">Fitness and nutrition coaching</p>
+              <h1 className="mt-4 text-3xl md:text-4xl text-ink">
                 Diet and training plans that adjust to the results you log.
               </h1>
-              <p className="mt-5 text-base text-body max-w-xl">
+              <p className="mt-6 text-base text-body max-w-prose">
                 REPP sets your calorie and protein targets, plans your meals and workouts, and reviews your progress every week.
                 Each change it suggests is explained, and you decide whether to accept it.
               </p>
-              <div className="mt-8 flex flex-col sm:flex-row gap-3">
-                <button
-                  onClick={handleStart}
-                  className="px-6 py-3 bg-brand hover:bg-brand-hover text-on-brand text-base font-bold rounded-sm cursor-pointer"
-                >
-                  {user ? 'Open dashboard' : 'Create an account'}
-                </button>
-                {!user && (
+              {/* Signed-in visitors already have "Open dashboard" in the header, so no hero buttons for them. */}
+              {!user && (
+                <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+                  <button
+                    onClick={handleStart}
+                    className="px-6 py-3 bg-brand hover:bg-brand-hover text-on-brand text-base font-bold rounded-sm cursor-pointer"
+                  >
+                    Create an account
+                  </button>
                   <button
                     onClick={handleExplore}
-                    className="px-6 py-3 border border-ink text-ink hover:bg-subtle text-base font-bold rounded-sm cursor-pointer"
+                    className="text-base font-bold text-ink underline underline-offset-4 decoration-line-strong hover:decoration-ink cursor-pointer"
                   >
                     See what REPP does
                   </button>
-                )}
-              </div>
+                </div>
+              )}
               {!user && (
-                <p className="mt-4 text-xs text-muted">
+                <p className="mt-5 text-xs text-muted max-w-prose">
                   By creating an account you agree to the <Link to="/terms" className="underline underline-offset-2 hover:text-ink">Terms of Service</Link> and <Link to="/privacy" className="underline underline-offset-2 hover:text-ink">Privacy Policy</Link>.
                 </p>
               )}
             </div>
-            <div className="lg:col-span-6">
+            <div className="lg:col-span-7 lg:-mr-24">
               <Screenshot src={`${import.meta.env.BASE_URL}screenshots/dashboard.png`} alt="REPP dashboard with calories, macros and today’s workout" />
             </div>
           </div>
         </section>
 
-        {/* Features: alternating text and screenshot rows */}
-        <section id="features" className="border-b border-line scroll-mt-4">
-          <div className="max-w-[1140px] mx-auto px-6 py-14 md:py-24">
-            <h2 className="text-3xl font-bold text-ink">What REPP does</h2>
-            <p className="mt-3 text-base text-body max-w-2xl">
+        {/* Features: one lead feature on a full-width band, the rest as a numbered ruled list */}
+        <section id="features" className="scroll-mt-4">
+          <div className="max-w-[1140px] mx-auto px-6 pt-16 md:pt-24">
+            <h2 className="text-3xl text-ink max-w-2xl">What REPP does</h2>
+            <p className="mt-3 text-base text-body max-w-prose">
               Four parts work together: nutrition, training, daily logging and a weekly review.
             </p>
+          </div>
 
-            <div className="mt-12 space-y-16 md:space-y-24">
-              {FEATURE_ROWS.map((row, i) => (
-                <div key={row.title} className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-                  <div className={`lg:col-span-5 ${i % 2 === 1 ? 'lg:order-2 lg:col-start-8' : ''}`}>
+          <div className="mt-10 md:mt-14 bg-subtle border-y border-line">
+            <div className="max-w-[1140px] mx-auto px-6 py-12 md:py-16 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+              <div className="lg:col-span-4">
+                <p className="font-display text-2xl text-muted">01</p>
+                <h3 className="mt-2 text-xl font-bold text-ink">{FEATURE_ROWS[0].title}</h3>
+                <p className="mt-3 text-base text-body max-w-prose">{FEATURE_ROWS[0].body}</p>
+              </div>
+              <div className="lg:col-span-8">
+                <Screenshot {...FEATURE_ROWS[0].shot} />
+              </div>
+            </div>
+          </div>
+
+          <div className="max-w-[1140px] mx-auto px-6 pb-16 md:pb-24">
+            <ol>
+              {FEATURE_ROWS.slice(1).map((row, i) => (
+                <li key={row.title} className="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-10 py-10 md:py-12 border-b border-line">
+                  <p className="md:col-span-1 font-display text-2xl text-muted">{String(i + 2).padStart(2, '0')}</p>
+                  <div className="md:col-span-5">
                     <h3 className="text-xl font-bold text-ink">{row.title}</h3>
-                    <p className="mt-3 text-base text-body">{row.body}</p>
+                    <p className="mt-3 text-base text-body max-w-prose">{row.body}</p>
                   </div>
-                  <div className={`lg:col-span-7 ${i % 2 === 1 ? 'lg:order-1 lg:col-start-1' : ''}`}>
+                  <div className="md:col-span-6">
                     <Screenshot {...row.shot} />
                   </div>
-                </div>
+                </li>
               ))}
-            </div>
+            </ol>
 
-            <div className="mt-16 md:mt-24 grid grid-cols-1 lg:grid-cols-12 gap-8 border-t border-line pt-10">
-              <h3 className="lg:col-span-4 text-xl font-bold text-ink">Also included</h3>
-              <ul className="lg:col-span-8 list-disc pl-5 space-y-2 text-base text-body">
-                {MORE_FEATURES.map(f => <li key={f}>{f}</li>)}
+            <div className="mt-12 md:mt-16 grid grid-cols-1 md:grid-cols-12 gap-6">
+              <h3 className="md:col-span-3 text-lg font-bold text-ink">Also included</h3>
+              <ul className="md:col-span-9 grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-4 text-sm text-body">
+                {MORE_FEATURES.map(f => <li key={f} className="border-t border-line-strong pt-3">{f}</li>)}
               </ul>
             </div>
           </div>
         </section>
 
-        {/* How it works */}
-        <section id="how-it-works" className="border-b border-line scroll-mt-4">
-          <div className="max-w-[1140px] mx-auto px-6 py-14 md:py-24 grid grid-cols-1 lg:grid-cols-12 gap-8">
-            <div className="lg:col-span-4">
-              <h2 className="text-3xl font-bold text-ink">How it works</h2>
-              <p className="mt-3 text-base text-body">From sign-up to your first weekly review.</p>
+        {/* How it works: dense ink band, steps side by side */}
+        <section id="how-it-works" className="bg-ink scroll-mt-4">
+          <div className="max-w-[1140px] mx-auto px-6 py-12 md:py-16">
+            <div className="flex flex-col md:flex-row md:items-baseline md:justify-between gap-2">
+              <h2 className="text-2xl md:text-3xl text-on-brand">How it works</h2>
+              <p className="text-sm text-[color:var(--color-line-strong)]">From sign-up to your first weekly review.</p>
             </div>
-            <ol className="lg:col-span-8 border-t border-line">
+            <ol className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-10">
               {STEPS.map((s, i) => (
-                <li key={s.title} className="grid grid-cols-12 gap-4 py-6 border-b border-line">
-                  <span className="col-span-2 sm:col-span-1 text-lg font-bold text-muted">{i + 1}.</span>
-                  <div className="col-span-10 sm:col-span-11">
-                    <h3 className="text-lg font-bold text-ink">{s.title}</h3>
-                    <p className="mt-1 text-base text-body">{s.body}</p>
-                  </div>
+                <li key={s.title} className="border-t border-[color:var(--color-body)] pt-5">
+                  <span className="font-display text-3xl text-on-brand">{i + 1}</span>
+                  <h3 className="mt-3 text-base font-bold text-on-brand">{s.title}</h3>
+                  <p className="mt-2 text-sm text-[color:var(--color-line-strong)]">{s.body}</p>
                 </li>
               ))}
             </ol>
           </div>
         </section>
 
-        {/* Privacy and safety */}
+        {/* Privacy and safety: offset single column with generous space */}
         <section id="privacy" className="border-b border-line scroll-mt-4">
-          <div className="max-w-[1140px] mx-auto px-6 py-14 md:py-24 grid grid-cols-1 lg:grid-cols-12 gap-8">
-            <div className="lg:col-span-4">
-              <h2 className="text-3xl font-bold text-ink">Privacy and safety</h2>
-            </div>
-            <div className="lg:col-span-8 space-y-6 text-base text-body">
-              <p>
+          <div className="max-w-[1140px] mx-auto px-6 py-16 md:py-28 grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <div className="lg:col-start-4 lg:col-span-7 space-y-6 text-base text-body">
+              <h2 className="text-3xl text-ink">Privacy and safety</h2>
+              <p className="max-w-prose">
                 Progress photos are stored privately and can only be viewed while you are signed in to your own account.
                 They are analysed by an AI model only to estimate your body-fat range, and your data is never sold or used for advertising.
               </p>
-              <ul className="list-disc pl-5 space-y-2">
+              <ul className="list-disc pl-5 space-y-2 max-w-prose">
                 <li>Delete all progress photos, or your whole account, at any time from Profile and Privacy.</li>
                 <li>Download a complete copy of your data as JSON, or a readable summary as PDF.</li>
                 <li>Sign in with email and password, or with your Google account.</li>
               </ul>
-              <div className="border border-line rounded-sm p-5 bg-surface">
-                <h3 className="text-base font-bold text-ink">Medical disclaimer</h3>
-                <p className="mt-1 text-sm text-body">
+              <div className="border-l-2 border-ink pl-5 py-1 max-w-prose">
+                <h3 className="text-sm font-bold uppercase tracking-[0.12em] text-ink">Medical disclaimer</h3>
+                <p className="mt-2 text-sm text-body">
                   REPP gives general fitness and nutrition guidance. It is not a medical service and does not diagnose or treat conditions.
                   Speak to a doctor before making major changes to your diet or exercise.
                 </p>
@@ -195,25 +208,23 @@ export default function LandingPage({ onStartJourney, onExploreApp }) {
           </div>
         </section>
 
-        {/* TODO: Testimonials. Add real, attributable customer quotes here once you have permission to publish them. */}
-
-        {/* Call to action */}
+        {/* Call to action: compact, left-aligned (signed-out visitors only) */}
+        {!user && (
         <section>
-          <div className="max-w-[1140px] mx-auto px-6 py-14 md:py-24 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-            <div className="lg:col-span-8">
-              <h2 className="text-3xl font-bold text-ink">Set up your plan</h2>
-              <p className="mt-3 text-base text-body">Create an account, answer the onboarding questions, and your first diet and workout plan is ready.</p>
+          <div className="max-w-[1140px] mx-auto px-6 py-10 md:py-14 flex flex-col md:flex-row md:items-center gap-6 md:gap-12">
+            <div className="max-w-prose">
+              <h2 className="text-2xl text-ink">Set up your plan</h2>
+              <p className="mt-2 text-base text-body">Create an account, answer the onboarding questions, and your first diet and workout plan is ready.</p>
             </div>
-            <div className="lg:col-span-4 lg:text-right">
-              <button
-                onClick={handleStart}
-                className="px-6 py-3 bg-brand hover:bg-brand-hover text-on-brand text-base font-bold rounded-sm cursor-pointer"
-              >
-                {user ? 'Open dashboard' : 'Create an account'}
-              </button>
-            </div>
+            <button
+              onClick={handleStart}
+              className="self-start md:self-auto px-6 py-3 bg-brand hover:bg-brand-hover text-on-brand text-base font-bold rounded-sm cursor-pointer whitespace-nowrap"
+            >
+              {user ? 'Open dashboard' : 'Create an account'}
+            </button>
           </div>
         </section>
+        )}
       </main>
 
       <SiteFooter />
